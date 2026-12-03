@@ -198,7 +198,7 @@ export function CreateCrew({ coin, symbol, onDone }: { coin: Address; symbol?: s
   );
 }
 
-function CrewRow({ c, showCoin }: { c: CrewInfo; showCoin: boolean }) {
+function CrewRow({ c, showCoin, symbol }: { c: CrewInfo; showCoin: boolean; symbol?: string }) {
   const { address } = useAccount();
   const now = useNow();
   const [v, setV] = useState<string>(SITE.joinAmounts[1]);
@@ -214,7 +214,7 @@ function CrewRow({ c, showCoin }: { c: CrewInfo; showCoin: boolean }) {
   const joinWei = parse(v);
   const room = c.goal - c.raised;
   const myTokens = c.raised > 0n ? (c.tokens * dep) / c.raised : 0n;
-  const sym = (showCoin ? tickers(c.coin) : undefined) ?? "tokens";
+  const sym = (showCoin ? tickers(c.coin) : symbol ? `$${symbol}` : undefined) ?? "tokens";
   const status =
     p === "collecting"
       ? `Collecting · ${span(c.deadline - now)} left`
@@ -328,12 +328,12 @@ function CrewRow({ c, showCoin }: { c: CrewInfo; showCoin: boolean }) {
   );
 }
 
-export function CrewList({ crews, showCoin = false, empty }: { crews: readonly CrewInfo[]; showCoin?: boolean; empty: string }) {
+export function CrewList({ crews, showCoin = false, symbol, empty }: { crews: readonly CrewInfo[]; showCoin?: boolean; symbol?: string; empty: string }) {
   if (!crews.length) return <p className="text-[13px] text-muted">{empty}</p>;
   return (
     <div className="divide-y divide-line border-y border-line">
       {crews.map((c) => (
-        <CrewRow key={String(c.id)} c={c} showCoin={showCoin} />
+        <CrewRow key={String(c.id)} c={c} showCoin={showCoin} symbol={symbol} />
       ))}
     </div>
   );

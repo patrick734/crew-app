@@ -64,7 +64,7 @@ export function CoinView({ coin }: { coin: Address }) {
             <span className="label">Crews for this coin</span>
             <div className="mt-3">
               {/* One list, live crews first: a crew's row stays in place when it buys or closes, so its messages stay visible. */}
-              <CrewList crews={[...live, ...done]} empty="No crew for this coin yet. Start one." />
+              <CrewList crews={[...live, ...done]} symbol={c.symbol} empty="No crew for this coin yet. Start one." />
             </div>
           </div>
         </div>
