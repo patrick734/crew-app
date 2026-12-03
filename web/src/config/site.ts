@@ -11,13 +11,13 @@ export const SITE = {
 
   /** On-chain addresses on Elysium mainnet (chain 99901). Empty = not deployed yet. */
   addresses: {
-    crew: "" as `0x${string}` | "",
-    feeVault: "" as `0x${string}` | "",
+    crew: "0xfA65D3789Ff56b7Add3c65FE95dB98f56D00f4A8" as `0x${string}` | "",
+    feeVault: "0xF96Af58f82592E47f3311396B04B5c96675a660C" as `0x${string}` | "",
     /** The $CREW token, once launched on Montra. */
     token: "" as `0x${string}` | "",
   },
   /** Block Crew was deployed at. */
-  deployBlock: 0,
+  deployBlock: 16220354,
 
   /** ElyNames on Elysium, for showing names next to wallets. */
   elyNames: {
